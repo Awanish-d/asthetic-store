@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aesthetic Store - E-commerce</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+</head>
+<body>
+  <!-- HEADER / NAVBAR -->
+  <header class="site-header glass-blur">
+    <div class="logo">
+      <span class="logo-mark">AS</span>
+      <span class="logo-text">Aesthetic Store</span>
+    </div>
+
+    <nav class="main-nav">
+      <a href="#hero">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#order-tracker">Track Order</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search products..." />
+      <button class="icon-btn" id="themeToggle" title="Toggle theme">
+        🌗
+      </button>
+      <button class="cart-btn" id="cartToggle">
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH CAROUSEL -->
+  <section id="hero" class="hero-section">
+    <div class="hero-gradient-bg"></div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-tag">New Season • Just Dropped</p>
+        <h1>Curated aesthetics for your everyday life.</h1>
+        <p class="hero-sub">
+          Discover hand-picked products with a clean, minimal vibe.  
+          Built as a real e-commerce prototype with cart & order tracking.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn primary">Shop Now</a>
+          <a href="#categories" class="btn ghost">Browse Categories</a>
+        </div>
+        <div class="hero-meta">
+          <span>✨ Free shipping on orders over ₹999</span>
+          <span>🔒 Secure checkout (demo)</span>
+        </div>
+      </div>
+
+      <div class="hero-carousel-wrapper">
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="hero-slide active">
+            <div class="hero-card glass-blur">
+              <h3>Soft Pastel Collection</h3>
+              <p>Muted tones, warm gradients & soft edges inspired by your Pinterest boards.</p>
+            </div>
+          </div>
+          <div class="hero-slide">
+            <div class="hero-card glass-blur">
+              <h3>Workspace Essentials</h3>
+              <p>Keyboards, lamps & accessories that actually look good on your desk.</p>
+            </div>
+          </div>
+          <div class="hero-slide">
+            <div class="hero-card glass-blur">
+              <h3>Minimal Home Decor</h3>
+              <p>Clean, aesthetic designs to keep your room Instagram-ready.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-dots" id="heroDots">
+          <button class="dot active" data-index="0"></button>
+          <button class="dot" data-index="1"></button>
+          <button class="dot" data-index="2"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY LABELS -->
+  <section id="categories" class="section">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <p>Pick a vibe, not just a product.</p>
+    </div>
+    <div class="category-chips" id="categoryChips">
+      <!-- JS will inject chips -->
+    </div>
+  </section>
+
+  <!-- PRODUCT GRID -->
+  <section id="products" class="section">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <p>Hand-picked items with smooth interactions & clean layout.</p>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- JS will inject products -->
+    </div>
+  </section>
+
+  <!-- ORDER TRACKER -->
+  <section id="order-tracker" class="section">
+    <div class="section-header">
+      <h2>Track your order</h2>
+      <p>Enter your order ID to see the current status.</p>
+    </div>
+
+    <div class="tracker-layout glass-blur">
+      <form id="trackForm" class="tracker-form">
+        <label for="trackId">Order ID</label>
+        <input type="text" id="trackId" placeholder="e.g. ORD-1729938293" required />
+        <button type="submit" class="btn primary">Track</button>
+        <p class="tracker-hint">Demo: track last placed order automatically saved in this browser.</p>
+      </form>
+
+      <div class="tracker-result" id="trackerResult">
+        <p class="muted">No order tracked yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / FOOTER -->
+  <section id="about" class="section">
+    <div class="section-header">
+      <h2>About this project</h2>
+      <p>Front-end only demo of a real e-commerce flow.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card glass-blur">
+        <h3>Tech Stack</h3>
+        <p>Pure HTML, CSS & vanilla JavaScript. No frameworks, no build tools.</p>
+      </div>
+      <div class="about-card glass-blur">
+        <h3>What works</h3>
+        <ul>
+          <li>Cart: add / remove / quantity & totals</li>
+          <li>Checkout: fake payment flow</li>
+          <li>Order tracker: uses localStorage</li>
+        </ul>
+      </div>
+      <div class="about-card glass-blur">
+        <h3>What you can extend</h3>
+        <ul>
+          <li>Connect to real backend / DB</li>
+          <li>Add auth, profile, wishlist</li>
+          <li>Integrate real payment gateway</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Aesthetic Store • Demo UI only</p>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your cart</h3>
+      <button class="icon-btn" id="closeCart">&times;</button>
+    </div>
+
+    <div class="cart-body">
+      <div id="cartItems"></div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn primary" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal glass-blur">
+      <div class="modal-header">
+        <h3>Checkout</h3>
+        <button class="icon-btn" id="closeCheckout">&times;</button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-grid">
+          <div>
+            <label for="name">Full name</label>
+            <input type="text" id="name" required placeholder="Your name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="you@example.com" />
+          </div>
+          <div class="full">
+            <label for="address">Address</label>
+            <input type="text" id="address" required placeholder="Street, city, state, pin" />
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input type="text" id="city" required />
+          </div>
+          <div>
+            <label for="zip">PIN code</label>
+            <input type="text" id="zip" required />
+          </div>
+          <div class="full">
+            <label for="payment">Payment method (demo)</label>
+            <select id="payment" required>
+              <option value="cod">Cash on delivery (demo)</option>
+              <option value="card">Card (not real)</option>
+              <option value="upi">UPI (not real)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn primary full">Place Order</button>
+        <p class="muted small">
+          This checkout is for demonstration only. No real payment is processed.
+        </p>
+      </form>
+
+      <div id="checkoutSuccess" class="checkout-success hidden">
+        <h3>Order placed ✅</h3>
+        <p>Your order ID is:</p>
+        <p class="order-id" id="placedOrderId"></p>
+        <p>Use this ID in the <strong>Track Order</strong> section above.</p>
+        <button class="btn ghost" id="closeSuccess">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
